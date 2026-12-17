@@ -7,3 +7,7 @@ permalink: /:year/:month/:day/:title/
 markdown: kramdown
 plugins:
   - jekyll-feed
+header_pages:
+  - about.md
+  - index.md
+  - tags.md
