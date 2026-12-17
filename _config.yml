@@ -1,0 +1,9 @@
+title: GONG 的博客
+description: 投资、读书与生活记录
+author: GONG
+theme: minima
+lang: zh-CN
+permalink: /:year/:month/:day/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
