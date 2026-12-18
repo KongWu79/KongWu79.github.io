@@ -3,8 +3,35 @@
 
 @import "minima";
 
+body {
+  font-size: 15px;
+  color: #333333;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrapper {
+  max-width: 720px;
+}
+
+.site-header {
+  border-top: none;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.site-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #222222;
+}
+
+.site-nav .page-link {
+  font-size: 14px;
+  color: #666666;
+}
+
 .home {
-  padding-top: 12px;
+  padding-top: 8px;
 }
 
 .post-list {
@@ -14,12 +41,12 @@
 
 .post-list > li {
   margin-bottom: 0;
-  padding: 16px 4px;
-  border-bottom: 1px solid #eeeeee;
+  padding: 13px 2px;
+  border-bottom: 1px solid #f2f2f2;
 }
 
 .post-list > li:first-child {
-  padding-top: 4px;
+  padding-top: 2px;
 }
 
 .post-list h3 {
@@ -27,9 +54,10 @@
 }
 
 .post-link {
-  font-size: 20px;
-  line-height: 1.6;
-  color: #222222;
+  font-size: 17px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: #2b2b2b;
 }
 
 .post-link:hover {
@@ -40,6 +68,6 @@
 .tag-list {
   margin-left: 0;
   list-style: none;
-  font-size: 20px;
+  font-size: 16px;
   line-height: 2.2;
 }
