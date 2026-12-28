@@ -4,7 +4,18 @@ layout: default
 
 <div class="home">
   <ul class="post-list">
-    {%- for post in site.posts -%}
+    {%- assign pinned_posts = site.posts | where: "pinned", true -%}
+    {%- for post in pinned_posts -%}
+    <li>
+      <h3>
+        <a class="post-link" href="{{ post.url | relative_url }}">
+          📌 {{ post.title | escape }}
+        </a>
+      </h3>
+    </li>
+    {%- endfor -%}
+    {%- assign regular_posts = site.posts | where_exp: "post", "post.pinned != true" -%}
+    {%- for post in regular_posts -%}
     <li>
       <h3>
         <a class="post-link" href="{{ post.url | relative_url }}">
