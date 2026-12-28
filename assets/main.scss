@@ -82,3 +82,10 @@ main{padding-top:36px;padding-bottom:60px;min-height:70vh}
   .site-nav{gap:14px}.hero h1{font-size:25px}.post-head h1{font-size:23px}.post-content{font-size:16px}
   .compact .item{flex-direction:column;gap:0}
 }
+
+.site-nav a,.site-title{white-space:nowrap}
+@media(max-width:560px){
+  .header-in{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:6px 12px}
+  .site-title{font-size:18px}
+  .site-nav{gap:12px;font-size:13px}
+}

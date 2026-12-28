@@ -12,7 +12,7 @@ permalink: /tags/
 
 {% for tag in sorted_tags %}
 <section class="tag-group" data-tag="{{ tag[0] }}">
-  <h2 id="{{ tag[0] }}">{{ tag[0] }}</h2>
+  <h2>{{ tag[0] }}</h2>
   <ul class="list compact">
   {% for p in tag[1] %}<li class="item"><time>{{ p.date | date: "%Y-%m-%d" }}</time><a class="item-title" href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></li>
   {% endfor %}
