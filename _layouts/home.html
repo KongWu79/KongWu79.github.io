@@ -21,16 +21,3 @@ layout: default
   <ul class="list">{% for p in regular limit:5 %}{% include post-item.html post=p excerpt=true %}{% endfor %}</ul>
   <a class="more" href="{{ '/archive/' | relative_url }}">查看全部 {{ site.posts.size }} 篇 →</a>
 </section>
-
-<section class="block">
-  <h2 class="block-title">按主题浏览</h2>
-  <div class="cards">
-    {%- assign sorted_tags = site.tags | sort -%}
-    {% for tag in sorted_tags %}
-    <a class="card" href="{{ '/tags/#' | append: tag[0] | relative_url }}">
-      <span class="card-name">{{ tag[0] }}</span>
-      <span class="card-count">{{ tag[1].size }} 篇</span>
-    </a>
-    {% endfor %}
-  </div>
-</section>
