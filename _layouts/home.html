@@ -1,28 +1,23 @@
 ---
 layout: default
 ---
+<section class="hero">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }}。写下来，是为了想清楚。</p>
+</section>
 
-<div class="home">
-  <ul class="post-list">
-    {%- assign pinned_posts = site.posts | where: "pinned", true -%}
-    {%- for post in pinned_posts -%}
-    <li>
-      <h3>
-        <a class="post-link" href="{{ post.url | relative_url }}">
-          📌 {{ post.title | escape }}
-        </a>
-      </h3>
-    </li>
-    {%- endfor -%}
-    {%- assign regular_posts = site.posts | where_exp: "post", "post.pinned != true" -%}
-    {%- for post in regular_posts -%}
-    <li>
-      <h3>
-        <a class="post-link" href="{{ post.url | relative_url }}">
-          {{ post.title | escape }}
-        </a>
-      </h3>
-    </li>
-    {%- endfor -%}
-  </ul>
-</div>
+{%- assign pinned = site.posts | where: "pinned", true -%}
+{%- assign regular = site.posts | where_exp: "p", "p.pinned != true" -%}
+
+{% if pinned.size > 0 %}
+<section class="block">
+  <h2 class="block-title">置顶</h2>
+  <ul class="list">{% for p in pinned %}{% include post-item.html post=p excerpt=true %}{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section class="block">
+  <h2 class="block-title">最新文章</h2>
+  <ul class="list">{% for p in regular limit:5 %}{% include post-item.html post=p excerpt=true %}{% endfor %}</ul>
+  <a class="more" href="{{ '/archive/' | relative_url }}">查看全部 {{ site.posts.size }} 篇 →</a>
+</section>

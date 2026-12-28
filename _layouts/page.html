@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-head"><h1>{{ page.title | escape }}{% if page.admin_link %}<a class="title-link" href="{{ '/admin/' | relative_url }}">✎ 管理标签</a>{% endif %}</h1></header>
+  <div class="post-content">{{ content }}</div>
+</article>

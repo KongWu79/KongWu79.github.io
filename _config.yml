@@ -1,13 +1,8 @@
 title: KONG的博客
 description: 投资、读书与生活记录
 author: KONG
-theme: minima
 lang: zh-CN
 permalink: /:year/:month/:day/:title/
 markdown: kramdown
 plugins:
   - jekyll-feed
-header_pages:
-  - about.md
-  - index.md
-  - tags.md
