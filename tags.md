@@ -2,6 +2,7 @@
 layout: page
 title: 标签
 permalink: /tags/
+admin_link: true
 ---
 
 <div class="chips" id="chips">
@@ -14,8 +15,6 @@ permalink: /tags/
 {% for p in site.posts %}<li class="item" data-tags="{{ p.tags | join: '|' }}"><time>{{ p.date | date: "%Y-%m-%d" }}</time><a class="item-title" href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></li>
 {% endfor %}
 </ul>
-
-<p class="adm-link"><a href="{{ '/admin/' | relative_url }}">✎ 管理标签</a></p>
 
 <script>
 (function(){
