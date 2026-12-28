@@ -1,0 +1,121 @@
+---
+layout: page
+title: 标签管理
+permalink: /admin/
+sitemap: false
+---
+<meta name="robots" content="noindex,nofollow">
+<div id="login" class="adm-box">
+  <p>在这里可以给每篇文章新增、修改、删除标签，保存后会直接提交到 GitHub 仓库，网站约 1–2 分钟后自动更新。</p>
+  <p class="adm-hint">需要一个 GitHub Token（仅保存在你当前浏览器，不会上传到任何地方）。<br>
+  创建方式：GitHub → Settings → Developer settings → Fine-grained tokens → 只选本仓库 <code>KongWu79.github.io</code>，权限 <b>Contents: Read and write</b>。</p>
+  <input id="token" type="password" placeholder="粘贴 GitHub Token" autocomplete="off">
+  <label class="adm-hint">分支：<input id="branch" value="main" size="10"></label>
+  <button id="connect" class="adm-btn">连接并加载文章</button>
+  <span id="msg" class="adm-hint"></span>
+</div>
+<div id="app" style="display:none">
+  <p class="adm-hint">点标签可修改，× 删除，输入框回车新增。改完点该篇的「保存」。 <a href="#" id="logout">退出并清除 Token</a></p>
+  <div id="posts"></div>
+</div>
+<datalist id="taglist"></datalist>
+<style>
+.adm-box input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);margin:4px 8px 4px 0}
+.adm-btn{font:inherit;padding:6px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+.adm-btn[disabled]{opacity:.4;cursor:default}
+.adm-hint{font-size:13px;color:var(--muted)}
+.adm-post{padding:14px 0;border-bottom:1px solid var(--line)}
+.adm-post h3{margin:0 0 6px;font-family:var(--serif);font-size:16px;font-weight:600}
+.adm-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.adm-tag{background:var(--tagbg);color:var(--tagtext);border-radius:12px;padding:1px 4px 1px 11px;font-size:13px;cursor:pointer}
+.adm-tag b{padding:0 6px;opacity:.6;font-weight:400}.adm-tag b:hover{opacity:1;color:var(--accent)}
+.adm-new{font:inherit;font-size:13px;padding:2px 10px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--text);width:110px}
+.adm-st{font-size:12px;color:var(--muted);margin-left:8px}
+</style>
+<script>
+(function(){
+  var OWNER='KongWu79',REPO='KongWu79.github.io',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
+  var $=function(i){return document.getElementById(i)};
+  var token=localStorage.getItem('gh_token')||'',branch=localStorage.getItem('gh_branch')||'main';
+  $('token').value=token;$('branch').value=branch;
+  function hdr(){return {'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'}}
+  function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
+  function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+  // 解析 front matter 中的 tags，支持 tags: [a, b] 与 YAML 列表两种写法
+  function split(txt){var m=txt.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);return m?{fm:m[1],body:m[2]}:null}
+  function parseTags(fm){
+    var m=fm.match(/^tags:[ \t]*\[(.*)\][ \t]*$/m);
+    if(m)return m[1].split(',').map(function(s){return s.trim().replace(/^["']|["']$/g,'')}).filter(Boolean);
+    var l=fm.match(/^tags:[ \t]*\r?\n((?:[ \t]*-[^\n]*\n?)+)/m);
+    if(l)return l[1].split('\n').map(function(s){return s.replace(/^\s*-\s*/,'').trim().replace(/^["']|["']$/g,'')}).filter(Boolean);
+    var s=fm.match(/^tags:[ \t]*([^\[\n][^\n]*)$/m);
+    if(s&&s[1].trim())return s[1].trim().split(/\s+/);
+    return [];
+  }
+  function writeTags(fm,tags){
+    var line=tags.length?'tags: ['+tags.join(', ')+']':null;
+    var re=/^tags:[ \t]*(\[.*\]|[^\n]*)[ \t]*(\r?\n[ \t]*-[^\n]*)*$/m;
+    if(re.test(fm))return line===null?fm.replace(re,'').replace(/\n{2,}/g,'\n').replace(/^\n|\n$/g,''):fm.replace(re,line);
+    return line===null?fm:fm.replace(/\s*$/,'')+'\n'+line;
+  }
+  function title(fm){var m=fm.match(/^title:[ \t]*(.*)$/m);return m?m[1].trim().replace(/^["']|["']$/g,''):''}
+  var posts=[];
+  function refreshList(){
+    var all={};posts.forEach(function(p){p.tags.forEach(function(t){all[t]=1})});
+    $('taglist').innerHTML=Object.keys(all).map(function(t){return '<option value="'+t.replace(/"/g,'&quot;')+'">'}).join('');
+  }
+  function render(){
+    var box=$('posts');box.innerHTML='';
+    posts.forEach(function(p,i){
+      var d=document.createElement('div');d.className='adm-post';
+      var h=document.createElement('h3');h.textContent=p.title||p.name;d.appendChild(h);
+      var row=document.createElement('div');row.className='adm-tags';
+      p.tags.forEach(function(t,j){
+        var s=document.createElement('span');s.className='adm-tag';s.textContent=t;s.title='点击修改';
+        s.onclick=function(){var n=prompt('修改标签（留空则删除）：',t);if(n===null)return;n=n.replace(/[,\[\]]/g,'').trim();
+          if(n)p.tags[j]=n;else p.tags.splice(j,1);dirty(p);render()};
+        var x=document.createElement('b');x.textContent='×';x.title='删除';
+        x.onclick=function(e){e.stopPropagation();p.tags.splice(j,1);dirty(p);render()};
+        s.appendChild(x);row.appendChild(s)});
+      var inp=document.createElement('input');inp.className='adm-new';inp.placeholder='+ 新增标签';inp.setAttribute('list','taglist');
+      inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var v=inp.value.replace(/[,\[\]]/g,'').trim();
+        if(v&&p.tags.indexOf(v)<0){p.tags.push(v);dirty(p);render()}}};
+      row.appendChild(inp);
+      var b=document.createElement('button');b.className='adm-btn';b.textContent='保存';b.disabled=!p.dirty;
+      b.onclick=function(){save(p,b,st)};row.appendChild(b);
+      var st=document.createElement('span');st.className='adm-st';st.textContent=p.status||'';row.appendChild(st);
+      d.appendChild(row);box.appendChild(d)});
+    refreshList();
+  }
+  function dirty(p){p.tags=p.tags.filter(function(t,i,a){return a.indexOf(t)===i});p.dirty=true;p.status='有未保存的修改'}
+  function save(p,b,st){
+    b.disabled=true;st.textContent='保存中…';
+    // 保存前重新读取最新内容，避免覆盖别处的改动
+    fetch(API+p.path+'?ref='+encodeURIComponent(branch),{headers:hdr()}).then(function(r){return r.json()}).then(function(f){
+      var parts=split(b64d(f.content));if(!parts)throw new Error('文章头部格式无法识别');
+      var fm=writeTags(parts.fm,p.tags);
+      var out='---\n'+fm+'\n---\n'+parts.body;
+      return fetch(API+p.path,{method:'PUT',headers:hdr(),body:JSON.stringify({
+        message:'更新标签：'+(p.title||p.name),content:b64e(out),sha:f.sha,branch:branch})});
+    }).then(function(r){if(!r.ok)return r.json().then(function(e){throw new Error(e.message)});return r.json()})
+    .then(function(r){p.sha=r.content.sha;p.dirty=false;p.status='已保存 ✓ 网站约 1–2 分钟后更新';render()})
+    .catch(function(e){p.status='失败：'+e.message;b.disabled=false;st.textContent=p.status});
+  }
+  function load(){
+    $('msg').textContent='加载中…';
+    fetch(API+'_posts?ref='+encodeURIComponent(branch),{headers:hdr()}).then(function(r){
+      if(!r.ok)throw new Error(r.status===401?'Token 无效':r.status===404?'找不到仓库或分支（检查 Token 权限）':'错误 '+r.status);return r.json()})
+    .then(function(list){
+      return Promise.all(list.filter(function(f){return /\.md$/.test(f.name)}).reverse().map(function(f){
+        return fetch(f.url,{headers:hdr()}).then(function(r){return r.json()}).then(function(j){
+          var parts=split(b64d(j.content));if(!parts)return null;
+          return {name:f.name,path:f.path,title:title(parts.fm),tags:parseTags(parts.fm)}})}))})
+    .then(function(arr){posts=arr.filter(Boolean);$('login').style.display='none';$('app').style.display='';render()})
+    .catch(function(e){$('msg').textContent='失败：'+e.message});
+  }
+  $('connect').onclick=function(){token=$('token').value.trim();branch=$('branch').value.trim()||'main';
+    localStorage.setItem('gh_token',token);localStorage.setItem('gh_branch',branch);load()};
+  $('logout').onclick=function(e){e.preventDefault();localStorage.removeItem('gh_token');location.reload()};
+  if(token)load();
+})();
+</script>
