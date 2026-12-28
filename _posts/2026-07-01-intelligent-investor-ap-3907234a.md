@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "《聪明的投资者》A. & P. 公司案例与主要教训"
-date: 2026-07-01
+date: 2026-12-28
 categories: 投资方法论
 tags: [投资, 读书, 方法论]
 ---
