@@ -1,0 +1,11 @@
+{%- assign p = include.post -%}
+<li class="item">
+  <a class="item-title" href="{{ p.url | relative_url }}">{% if p.pinned %}<span class="pin">置顶</span>{% endif %}{{ p.title | escape }}</a>
+  <div class="meta">
+    <time>{{ p.date | date: "%Y-%m-%d" }}</time>
+    {%- for t in p.tags %}<a class="tag" href="{{ '/tags/#' | append: t | relative_url }}">{{ t }}</a>{% endfor -%}
+  </div>
+  {%- if include.excerpt %}
+  <p class="excerpt">{{ p.content | strip_html | replace: '出处：', '' | strip_newlines | truncate: 90 }}</p>
+  {%- endif %}
+</li>

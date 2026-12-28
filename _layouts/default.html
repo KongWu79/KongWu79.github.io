@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != '/' %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 150 | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
+  {%- feed_meta -%}
+  <script>
+    (function(){var t=localStorage.getItem('theme');
+    if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+    document.documentElement.setAttribute('data-theme',t)})();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+      <nav class="site-nav">
+        <a href="{{ '/' | relative_url }}">首页</a>
+        <a href="{{ '/archive/' | relative_url }}">归档</a>
+        <a href="{{ '/tags/' | relative_url }}">标签</a>
+        <a href="{{ '/about/' | relative_url }}">关于</a>
+        <button id="theme-toggle" aria-label="切换深色/浅色" title="切换深色/浅色">◐</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">© {{ site.time | date: '%Y' }} {{ site.author }} · {{ site.description }} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></div>
+  </footer>
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click',function(){
+      var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+      r.setAttribute('data-theme',n);localStorage.setItem('theme',n);
+    });
+  </script>
+</body>
+</html>

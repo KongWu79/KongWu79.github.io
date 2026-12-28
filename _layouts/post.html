@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-head">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="meta">
+      <time>{{ page.date | date: "%Y-%m-%d" }}</time>
+      {%- assign words = content | strip_html | size -%}
+      <span>约 {% assign m = words | divided_by: 400 | plus: 1 %}{{ m }} 分钟读完</span>
+      {%- for t in page.tags %}<a class="tag" href="{{ '/tags/#' | append: t | relative_url }}">{{ t }}</a>{% endfor -%}
+    </div>
+  </header>
+  <div class="post-content">{{ content }}</div>
+  <nav class="post-nav">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+  </nav>
+</article>
