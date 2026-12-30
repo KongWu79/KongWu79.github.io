@@ -96,3 +96,18 @@ main{padding-top:36px;padding-bottom:60px;min-height:70vh}
 
 .title-link{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);margin-left:14px;vertical-align:middle}
 .title-link:hover{color:var(--accent)}
+
+/* 归档/标签页：列表样式与首页保持一致（覆盖正文链接的红色） */
+.post-content a.item-title,.post-content a.chip,.post-content a.tag{border-bottom:none;word-break:normal}
+.post-content a.item-title{color:var(--text);font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.6}
+.post-content a.item-title:hover{color:var(--accent)}
+.post-content a.chip{color:var(--muted)}
+.post-content a.chip.active,.post-content a.chip:hover{color:#fff}
+.post-content a.tag{color:var(--tagtext)}
+.post-content ul.list{padding:0;margin:0}
+.compact .item{padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.compact .item:last-child{border-bottom:none}
+.compact time{width:92px;color:var(--muted);font-size:13px}
+.year{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--muted);font-family:var(--sans);margin:30px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.chips{margin-bottom:18px}
+@media(max-width:560px){.compact time{width:auto}.post-content a.item-title{font-size:17px}}
