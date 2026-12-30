@@ -3,7 +3,7 @@ layout: post
 title: "灵云桃花"
 date: 2026-12-27
 categories: 禅修
-tags: [禅修, 公案]
+tags: [禅修]
 ---
 
 > 三十年来寻剑客，几回落叶又抽枝。自从一见桃花后，直至如今更不疑。

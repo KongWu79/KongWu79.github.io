@@ -3,7 +3,7 @@ layout: post
 title: "赵州狗子：無"
 date: 2026-12-21
 categories: 禅修
-tags: [禅修, 公案]
+tags: [禅修]
 ---
 
 > 赵州和尚，因僧问：「狗子还有佛性也无？」州云：「無。」
