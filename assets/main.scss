@@ -111,3 +111,29 @@ main{padding-top:36px;padding-bottom:60px;min-height:70vh}
 .year{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--muted);font-family:var(--sans);margin:30px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .chips{margin-bottom:18px}
 @media(max-width:560px){.compact time{width:auto}.post-content a.item-title{font-size:17px}}
+
+/* 归档页：年份 → 月份 时间线 */
+.arc-sum{margin:-6px 0 28px;font-size:14px;color:var(--muted)}
+.arc-year{margin-bottom:44px}
+.arc-year-title{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.02em}
+.arc-year-title span{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);letter-spacing:.04em}
+.arc-month{display:grid;grid-template-columns:64px 1fr;gap:0 8px;padding:16px 0 4px}
+.arc-month-label{font-family:var(--serif);font-size:15px;color:var(--accent);padding-top:3px;font-weight:600}
+.arc-list{list-style:none;margin:0;padding:0}
+.arc-list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:6px 0 12px}
+.post-content a.arc-title{font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.65;color:var(--text);border-bottom:none;word-break:normal}
+.post-content a.arc-title:hover{color:var(--accent)}
+.arc-meta{flex:none;display:flex;align-items:baseline;gap:8px;font-size:12px;color:var(--muted);white-space:nowrap}
+.arc-meta time{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.arc-tag{background:var(--tagbg);color:var(--tagtext);border-radius:10px;padding:0 8px}
+@media(max-width:560px){
+  .arc-month{grid-template-columns:1fr;padding-top:12px}
+  .arc-month-label{padding:0 0 2px;font-size:14px}
+  .arc-list li{flex-direction:column;gap:0;padding:4px 0 10px}
+  .arc-meta{order:-1}
+  .arc-meta .arc-tag{display:none}
+  .arc-year-title{font-size:26px}
+}
+.arc-meta time{min-width:42px;text-align:right;order:2}
+.arc-meta .arc-tag{order:1}
+@media(max-width:560px){.arc-meta time{text-align:left;min-width:0}}
